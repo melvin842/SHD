@@ -1,0 +1,61 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="text-success">Listado de Tareas</h4>
+
+      <select class="form-select w-auto"
+              [(ngModel)]="filtroEstado">
+        <option value="Todas">Todas</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="En progreso">En progreso</option>
+        <option value="Completada">Completada</option>
+      </select>
+    </div>
+
+    <!-- Sin tareas -->
+    <div *ngIf="tasks.length === 0"
+         class="alert alert-warning text-center">
+      No hay tareas registradas.
+    </div>
+
+    <!-- Filtro sin resultados -->
+    <div *ngIf="tasks.length > 0 && tareasFiltradas.length === 0"
+         class="alert alert-info text-center">
+      No hay tareas con ese filtro.
+    </div>
+
+    <!-- Tabla -->
+    <table class="table table-hover table-bordered"
+           *ngIf="tareasFiltradas.length > 0">
+
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let tarea of tareasFiltradas">
+          <td>{{ tarea.id }}</td>
+          <td class="fw-semibold">{{ tarea.titulo }}</td>
+          <td>{{ tarea.descripcion }}</td>
+          <td>
+            <select class="form-select"
+                    [ngModel]="tarea.estado"
+                    (ngModelChange)="cambiarEstado(tarea.id, $event)">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En progreso">En progreso</option>
+              <option value="Completada">Completada</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+</div>

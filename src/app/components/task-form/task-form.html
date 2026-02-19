@@ -1,0 +1,32 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="card-title mb-3 text-primary">Registrar Nueva Tarea</h4>
+
+    <div class="mb-3">
+      <input type="text"
+             class="form-control"
+             placeholder="Título"
+             [(ngModel)]="titulo">
+    </div>
+
+    <div class="mb-3">
+      <textarea class="form-control"
+                rows="3"
+                placeholder="Descripción"
+                [(ngModel)]="descripcion"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <select class="form-select" [(ngModel)]="estado">
+        <option value="Pendiente">Pendiente</option>
+        <option value="En progreso">En progreso</option>
+        <option value="Completada">Completada</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary w-100"
+            (click)="agregarTarea()">
+      Agregar Tarea
+    </button>
+  </div>
+</div>
